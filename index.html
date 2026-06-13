@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Portfolio - Mitch Ghynne Eucare</title>
+    <style>
+        :root {
+            --emerald-dark: #064e3b;
+            --emerald-mid: #0f766e;
+            --emerald-light: #10b981;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.5; }
+
+        /* Navigation Bar */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            padding: 0.75rem;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+        .sticky-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .sticky-nav a:hover { color: var(--emerald-light); }
+
+        /* Hero Layout with Two-Sided Emerald Gradient */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            background: linear-gradient(135deg, var(--emerald-dark), var(--emerald-mid));
+            color: #ffffff;
+            padding: 2.5rem 1.5rem;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .hero-split { grid-template-columns: 1.2fr 1fr; padding: 3rem; }
+        }
+
+        .hero-left .brand-tag { color: #a7f3d0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+        .hero-left h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.25rem; line-height: 1.2; }
+        .hero-left .subtitle { color: #e2e8f0; font-size: 1.05rem; margin-bottom: 1.5rem; }
+        
+        .badge-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .badge { background: rgba(255, 255, 255, 0.15); padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.8rem; font-weight: 500; }
+
+        .student-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1.25rem;
+            border-radius: 8px;
+            max-width: 320px;
+        }
+        .student-panel p { font-size: 0.8rem; color: #a7f3d0; text-transform: uppercase; font-weight: 600; }
+        .student-panel h2 { font-size: 1.3rem; font-weight: 700; margin: 0.25rem 0; }
+        .student-panel span { font-size: 0.95rem; color: #e2e8f0; }
+
+        /* Right Side Hero Parameters Pane */
+        .hero-right { display: flex; align-items: center; justify-content: center; }
+        .academic-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 1.5rem;
+            border-radius: 10px;
+            width: 100%;
+        }
+        .academic-card h3 { color: #34d399; font-size: 1.1rem; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .academic-card p { font-size: 0.95rem; color: #e2e8f0; margin-bottom: 0.5rem; }
+        .academic-card p strong { color: #fff; }
+
+        /* Main Structural Framework Content Layout */
+        .main-content { max-width: 1200px; margin: 1.5rem auto; padding: 0 1rem; display: flex; flex-direction: column; gap: 1.5rem; }
+        
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .section-header { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--emerald-dark); display: flex; align-items: center; gap: 0.5rem; }
+        .lead-text { font-size: 1.05rem; margin-bottom: 1rem; color: var(--text-dark); }
+
+        /* Grid Layouts */
+        .split-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        @media (min-width: 768px) { .split-grid { grid-template-columns: 1fr 1fr; } }
+        
+        .inner-box { border: 1px solid #e2e8f0; padding: 1rem; border-radius: 8px; background: #fafafa; }
+        .inner-box h4 { color: var(--emerald-mid); font-size: 1.05rem; margin-bottom: 0.5rem; }
+        .clean-list { list-style: none; }
+        .clean-list li { margin-bottom: 0.4rem; font-size: 0.95rem; padding-left: 1rem; position: relative; }
+        .clean-list li::before { content: "•"; color: var(--emerald-light); position: absolute; left: 0; font-weight: bold; }
+
+        /* Feature Row Elements */
+        .feature-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+        .feature-item { background: #f1f5f9; padding: 1rem; border-radius: 8px; }
+        .feature-item h4 { display: flex; align-items: center; gap: 0.4rem; font-size: 1rem; margin-bottom: 0.25rem; color: var(--text-dark); }
+        .feature-item p { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* Table Components */
+        .table-wrapper { overflow-x: auto; margin-bottom: 1rem; }
+        .minimal-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        .minimal-table th { background: #f1f5f9; padding: 0.6rem; font-weight: 600; border-bottom: 2px solid #e2e8f0; }
+        .minimal-table td { padding: 0.6rem; border-bottom: 1px solid #e2e8f0; }
+
+        .map-box { margin-top: 1.5rem; background: #f1f5f9; padding: 1rem; border-radius: 8px; }
+        .map-box p { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.25rem; }
+
+        /* Module Highlight Styles */
+        .module-blue { border-left: 4px solid #0284c7; background: #f0f9ff; padding: 1rem; border-radius: 4px; }
+        .module-purple { border-left: 4px solid #7c3aed; background: #f5f3ff; padding: 1rem; border-radius: 4px; margin-top: 1rem; }
+        .terminal-box { background: #0f172a; color: #38bdf8; font-family: monospace; padding: 0.75rem; border-radius: 6px; font-size: 0.85rem; margin: 0.5rem 0; line-height: 1.4; }
+
+        /* Two-Sided Gallery Setup */
+        .gallery-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (min-width: 850px) { .gallery-grid { grid-template-columns: 1fr 1fr; } }
+        
+        .carousel-wrapper { display: flex; flex-direction: column; background: #0b0f19; padding: 0.75rem; border-radius: 8px; color: #fff; }
+        .carousel-wrapper h4 { font-size: 0.95rem; margin-bottom: 0.5rem; color: #94a3b8; font-weight: 600; }
+        .carousel-viewport { position: relative; width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; border-radius: 6px; }
+        .carousel-viewport img { width: 100%; height: 100%; object-fit: cover; }
+        .carousel-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; font-size: 0.85rem; }
+        .carousel-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; padding: 0.25rem 0.6rem; border-radius: 4px; cursor: pointer; }
+        .carousel-btn:hover { background: var(--emerald-light); }
+
+        footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 1.5rem 1rem; font-size: 0.85rem; border-top: 3px solid var(--emerald-light); margin-top: 2rem; }
+        footer strong { color: #ffffff; }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tourImages = [
+                "images/tour/1000005372.jpeg", "images/tour/1000005375.jpeg", 
+                "images/tour/1000005378.jpeg", "images/tour/1000005383.jpeg",
+                "images/tour/1000005384.jpeg"
+            ];
+            const blockchainImages = [
+                "images/blockchain/1000005392.jpeg", "images/blockchain/1000005393.jpeg", 
+                "images/blockchain/1000005411.jpeg", "images/blockchain/1000005487.jpeg", 
+                "images/blockchain/1000005488.jpeg", "images/blockchain/1000005495.jpeg",
+                "images/blockchain/1000005502.jpeg", "images/blockchain/1000005503.jpeg",
+                "images/blockchain/1000005506.jpeg"
+            ];
+
+            let tourIdx = 0;
+            let blockIdx = 0;
+
+            window.moveTour = (dir) => {
+                tourIdx += dir;
+                if (tourIdx < 0) tourIdx = tourImages.length - 1;
+                if (tourIdx >= tourImages.length) tourIdx = 0;
+                document.getElementById('tour-img').src = tourImages[tourIdx];
+                document.getElementById('tour-counter').textContent = `${tourIdx + 1} / ${tourImages.length}`;
+            };
+
+            window.moveBlock = (dir) => {
+                blockIdx += dir;
+                if (blockIdx < 0) blockIdx = blockchainImages.length - 1;
+                if (blockIdx >= blockchainImages.length) blockIdx = 0;
+                document.getElementById('block-img').src = blockchainImages[blockIdx];
+                document.getElementById('block-counter').textContent = `${blockIdx + 1} / ${blockchainImages.length}`;
+            };
+        });
+    </script>
+</head>
+<body>
+
+    <nav class="sticky-nav">
+        <a href="#overview">Overview</a>
+        <a href="#personnel">Personnel</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#hub-tour">Hub Tour</a>
+        <a href="#web3-seminar">Seminar</a>
+        <a href="#insights">Insights</a>
+        <a href="#gallery">Gallery</a>
+    </nav>
+    
+    <section class="hero-split">
+        <div class="hero-left">
+            <div class="brand-tag">UNIVERSITY OF THE IMMACULATE CONCEPTION</div>
+            <h1>ELEC014.23 e-Journal</h1>
+            <p class="subtitle">College of Computer Studies • Industry Tour Portfolio</p>
+            <div class="badge-row">
+                <span class="badge">Final Examination</span>
+                <span class="badge">Seminars, Workshops & Tours</span>
+            </div>
+            <div class="student-panel">
+                <p>Student</p>
+                <h2>Mitch Ghynne Eucare</h2>
+                <span>BSIT - 2A</span>
+            </div>
+        </div>
+        
+        <div class="hero-right">
+            <div class="academic-card">
+                <h3>Academic Details</h3>
+                <p><strong>Course Requirement:</strong> ELEC014.23 Final Exam Project</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section id="overview" class="section-card">
+            <div class="section-header">Course Integration Parameters</div>
+            <p class="lead-text">This portfolio reviews physical computer hardware systems and data verification methods used in active company environments.</p>
+            
+            <div class="split-grid">
+                <div class="inner-box">
+                    <h4>Main Objectives</h4>
+                    <ul class="clean-list">
+                        <li>Study automated media systems and local broadcasting centers in person.</li>
+                        <li>Connect network theories learned in class with real equipment used in the industry.</li>
+                        <li>Examine how decentralized data networks and security ledgers operate.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-item">
+                    <h4>⚙️ High Availability</h4>
+                    <p>Reviewing backup networks that protect systems from going offline inside active media hubs.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔏 Data Structures</h4>
+                    <p>Analyzing how shared secure databases prevent data damage and system failures.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📡 Signal Timing</h4>
+                    <p>Evaluating quick data distribution paths and power backup systems.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="personnel" class="section-card">
+            <div class="section-header">Operational Personnel Profile</div>
+            <p class="lead-text">Technical experts involved in the field tour and academic training tracks.</p>
+            
+            <div class="split-grid">
+                <div class="inner-box" style="border-top: 3px solid #10b981;">
+                    <h4 style="color:#064e3b;">Field Infrastructure Team</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem; font-weight:600;">UIC ALUMNI ENGINEERS</p>
+                    <p style="font-size:0.9rem; margin-bottom:0.5rem;">Led on-site facility tours and explained active production pipelines:</p>
+                    <ul class="clean-list">
+                        <li><strong>Network Specialist:</strong> Automated distribution setups and central systems</li>
+                        <li><strong>Infrastructure Engineer:</strong> Electrical safety blocks and data routing networks</li>
+                    </ul>
+                </div>
+                <div class="inner-box" style="border-top: 3px solid #7c3aed;">
+                    <h4 style="color:#7c3aed;">Academic Presenters</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem; font-weight:600;">UIC SENIOR TECH ANALYSTS</p>
+                    <p style="font-size:0.9rem; margin-bottom:0.5rem;">Delivered blockchain lessons:</p>
+                    <ul class="clean-list">
+                        <li><strong>Ronald Maslog</strong> </li>
+                        <li><strong>Lemuel Abellana</strong> </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="schedule" class="section-card">
+            <div class="section-header">Operational Schedule Matrix</div>
+            <div class="table-wrapper">
+                <table class="minimal-table">
+                    <thead>
+                        <tr>
+                            <th>Time Block</th>
+                            <th>Milestone Operations Matrix</th>
+                            <th>Segment Track</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>08:30 AM</td><td>Attendance Check & Meeting at University Lobby</td><td>Logistics</td></tr>
+                        <tr><td>09:54 AM</td><td>Live Broadcast Network Evaluation (Balita Ngayon Floor)</td><td>Hub Tour Track</td></tr>
+                        <tr><td>11:30 AM</td><td>Engineering Laboratory & Master Control Room Visit</td><td>Hub Tour Track</td></tr>
+                        <tr><td>01:30 PM</td><td>Blockchain Network Models Presentation</td><td>Seminar Track</td></tr>
+                        <tr><td>03:00 PM</td><td>Open Question Sessions & Group Activity</td><td>Seminar Track</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+           <div class="map-box">
+    <p>📍 Mindanao Media Hub Location</p>
+    <div style="width: 100%; overflow: hidden; line-height: 0;">
+       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2494.347157975878!2d125.55553716320273!3d7.064469911871178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32f913a3796d9e03%3A0xf07988d8bf05b787!2sMindanao%20Media%20Hub%20Davao!5e0!3m2!1sen!2sph!4v1781363931070!5m2!1sen!2sph" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+        </section>
+
+        <section id="hub-tour" class="section-card">
+            <div class="section-header">Hub Tour Field Module</div>
+            <div class="module-blue">
+                <h3 style="font-size:1.15rem; margin-bottom:0.25rem; color:#0369a1;">Mindanao Media Hub Infrastructure</h3>
+                <p style="font-size:0.95rem; margin-bottom:1rem;">A regional data and media network center configured for automated television distribution and daily broadcasting operations.</p>
+                
+                <h4 style="font-size:0.9rem; font-weight:700; text-transform:uppercase; color:#0369a1; margin-bottom:0.4rem;">Observed System Features:</h4>
+                <ul class="clean-list" style="font-size:0.9rem;">
+                    <li><strong>Live Green Screen Engine:</strong> Real-time background editing networks.</li>
+                    <li><strong>Integrated Teleprompter Array:</strong> Automated script delivery monitors.</li>
+                    <li><strong>Master Control Room Automation:</strong> Centralized timeline management tools.</li>
+                    <li><strong>Backup Fiber Data Paths:</strong> Duplicate network lines to prevent downtime.</li>
+                </ul>
+                <p style="margin-top:1rem; font-style:italic; font-size:0.9rem; color:#0c4a6e;">"Seeing UIC graduates manage complex data tasks inside a major broadcasting network connects theoretical lessons directly to professional IT work."</p>
+            </div>
+        </section>
+
+        <section id="web3-seminar" class="section-card">
+            <div class="section-header">Web3 Seminar Academic Module</div>
+            <div class="module-purple">
+                <h3 style="font-size:1.15rem; margin-bottom:0.25rem; color:#6d28d9;">Blockchain Designs & Web3</h3>
+                <p style="font-size:0.95rem; margin-bottom:1rem;">Core security points explained by student speakers Ronald Maslog and Lemuel Abellana.</p>
+                
+                <div class="split-grid" style="margin-bottom:1rem;">
+                    <div>
+                        <h4 style="font-size:0.95rem; font-weight:700; color:#5b21b6;">Data Chain Connections</h4>
+                        <p style="font-size:0.9rem;">How sequential tracking codes keep information safe across independent network terminals:</p>
+                        <div class="terminal-box">
+                            [B1 H:6U9P2 -> P:00000]<br>
+                            [B2 H:8Y5C9 -> P:6U9P2]<br>
+                            [B3 H:9L4Z1 -> P:8Y5C9]
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="font-size:0.95rem; font-weight:700; color:#5b21b6;">Centralized Database Limits</h4>
+                        <ul class="clean-list" style="font-size:0.9rem;">
+                            <li>Single server failures stop all company operations immediately.</li>
+                            <li>Creates target zones vulnerable to external digital attacks.</li>
+                            <li>Increases risk of unauthorized file changes.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4 style="font-size:0.9rem; font-weight:700; text-transform:uppercase; color:#5b21b6; margin-bottom:0.25rem;">Practical Use Examples:</h4>
+                <p style="font-size:0.9rem; margin-bottom:0.5rem;">Reviewed shared medical data protection setups using platforms like Hyperledger, Guardtime systems, and MedRec networks.</p>
+                <p style="font-size:0.85rem; color:#4c1d95; font-weight:600;">Topics Studied: Web1 to Web3 Evolution • Data Proof Models • Smart Contract Assembly • Network Node Points</p>
+            </div>
+        </section>
+
+        <section id="insights" class="section-card">
+            <div class="section-header">Experiential Interpretations</div>
+            <div class="split-grid" style="margin-bottom:0;">
+                <div class="inner-box">
+                    <h4>Production Environment Context</h4>
+                    <p style="font-size:0.95rem;">Observing an active studio floor during a live broadcast made textbook principles clear. Learning about automated backup data loops demonstrated how enterprise operations maintain constant service.</p>
+                </div>
+                <div class="inner-box">
+                    <h4>Systems Connection & Learning Benefits</h4>
+                    <p style="font-size:0.95rem;">Studying physical networking equipment alongside distributed security setups highlighted how modern IT is moving toward shared platforms. Learning from peers clarified how software manages distant hardware assets.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section-card">
+            <div class="section-header">📸 Multimedia Gallery</div>
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem;">Visual documentation captured during the industrial tours and on-campus engineering tracks.</p>
+            
+            <div class="gallery-grid">
+                <div class="carousel-wrapper">
+                    <h4>Tour Gallery</h4>
+                    <div class="carousel-viewport">
+                        <img id="tour-img" src="images/tour/1000005372.jpeg" alt="Tour Slide">
+                    </div>
+                    <div class="carousel-nav">
+                        <button class="carousel-btn" onclick="moveTour(-1)">‹ Prev</button>
+                        <span id="tour-counter">1 / 5</span>
+                        <button class="carousel-btn" onclick="moveTour(1)">Next ›</button>
+                    </div>
+                </div>
+
+                <div class="carousel-wrapper">
+                    <h4>Blockchain Seminar Gallery</h4>
+                    <div class="carousel-viewport">
+                        <img id="block-img" src="images/blockchain/1000005392.jpeg" alt="Blockchain Slide">
+                    </div>
+                    <div class="carousel-nav">
+                        <button class="carousel-btn" onclick="moveBlock(-1)">‹ Prev</button>
+                        <span id="block-counter">1 / 9</span>
+                        <button class="carousel-btn" onclick="moveBlock(1)">Next ›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="synthesis" class="section-card">
+            <div class="section-header">Synthesis</div>
+            <p class="lead-text" style="margin-bottom:0;">The ELEC014.23 industry modules demonstrated that direct field study reveals operational details that standard textbooks cannot provide alone. Gratitude is extended to the UIC College of Computer Studies faculty, the media hub technical crew, the student presenters, and the entire BSIT-2A cohort.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>UNIVERSITY OF THE IMMACULATE CONCEPTION</strong></p>
+        <p style="color: #64748b; margin-top: 0.25rem;">College of Computer Studies • ELEC014.23 Portfolio Output E-Journal</p>
+        <p style="color: #475569; font-size: 0.8rem; margin-top: 0.5rem;">All structural components, image pathways, maps, matrices, and interpretive reflections have been compiled and verified for final evaluation submission.</p>
+    </footer>
+
+</body>
+</html>
